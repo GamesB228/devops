@@ -73,17 +73,19 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-  # Stage 3: Deploy to Staging
+# Stage 3: Deploy to Staging
   deploy-staging:
     needs: build
     runs-on: ubuntu-latest
     environment: staging
     steps:
       - name: Deploy to staging
+        env:
+          IMAGE_TAGS: ${{ needs.build.outputs.image-tag }}
         run: |
           echo "Deploying to staging..."
-          echo "Image: ${{ needs.build.outputs.image-tag }}"
-          # kubectl set image deployment/app app=${{ needs.build.outputs.image-tag }}
+          echo "Images:"
+          echo "$IMAGE_TAGS"
 
   # Stage 4: Deploy to Production
   deploy-production:
@@ -93,6 +95,9 @@ jobs:
     if: github.ref == 'refs/heads/main'
     steps:
       - name: Deploy to production
+        env:
+          IMAGE_TAGS: ${{ needs.build.outputs.image-tag }}
         run: |
           echo "Deploying to production..."
-          echo "Image: ${{ needs.build.outputs.image-tag }}"
+          echo "Images:"
+          echo "$IMAGE_TAGS"
