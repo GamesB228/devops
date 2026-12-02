@@ -1,1 +1,1 @@
-﻿export const api = true;
+﻿export const api = 'v2';
