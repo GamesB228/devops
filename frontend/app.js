@@ -1,1 +1,1 @@
-﻿export const ui = true;
+﻿export const ui = 'v2';
